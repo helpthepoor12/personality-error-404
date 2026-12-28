@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17151f">
+<title>PERSONALITY ERROR 404</title>
+<style>
+:root{
+  --bg:#17151f;--panel:#211e2b;--panel2:#292536;--ink:#f7f2ff;--muted:#b9b0c8;
+  --pink:#ff82b2;--lime:#d6ff78;--line:rgba(255,255,255,.12);--shadow:0 24px 70px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+radial-gradient(circle at 15% 10%,rgba(255,130,178,.14),transparent 28rem),
+radial-gradient(circle at 90% 85%,rgba(214,255,120,.09),transparent 26rem),var(--bg);
+color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit}
+.shell{width:min(920px,calc(100% - 32px));margin:0 auto;padding:34px 0 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.76rem;letter-spacing:.15em;text-transform:uppercase}
+.status{display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+.hero{padding:70px 0 42px;text-align:center}
+.kicker{color:var(--pink);font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(2.7rem,8vw,5.7rem);line-height:.92;letter-spacing:-.075em;margin:18px auto 18px;max-width:850px}
+h1 span{color:var(--pink)}
+.sub{color:var(--muted);font-size:clamp(1rem,2.5vw,1.18rem);margin:0 auto 28px;max-width:560px}
+.hero-note{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:#e9e1f3;font-size:.82rem;background:rgba(255,255,255,.035)}
+.panel{background:linear-gradient(145deg,rgba(41,37,54,.96),rgba(31,28,41,.96));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:var(--shadow)}
+.start-wrap{text-align:center}
+.start-wrap h2{font-size:1.55rem;margin:0 0 10px}
+.start-wrap p{color:var(--muted);line-height:1.7;margin:0 auto 24px;max-width:520px}
+.primary,.secondary{border:0;border-radius:14px;padding:14px 22px;font-weight:850;cursor:pointer;transition:transform .18s,filter .18s}
+.primary{background:var(--pink);color:#241521;box-shadow:0 10px 30px rgba(255,130,178,.2)}
+.secondary{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
+.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.quiz-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:22px;color:var(--muted);font-size:.85rem}
+.progress{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:30px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lime));transition:width .25s}
+.question-number{color:var(--pink);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:850}
+.question{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.18;letter-spacing:-.04em;margin:12px 0 26px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{display:flex;align-items:flex-start;gap:13px;text-align:left;min-height:88px;padding:17px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink);cursor:pointer;line-height:1.45;transition:.18s}
+.answer:hover{border-color:rgba(255,130,178,.7);background:rgba(255,130,178,.08);transform:translateY(-2px)}
+.letter{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,130,178,.15);color:var(--pink);font-weight:900}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.small{font-size:.8rem;color:var(--muted)}
+.result{text-align:center}
+.result .stamp{display:inline-block;border:1px solid rgba(214,255,120,.45);color:var(--lime);padding:8px 12px;border-radius:999px;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase}
+.result h2{font-size:clamp(2rem,6vw,3.8rem);line-height:1;letter-spacing:-.06em;margin:22px auto 12px;max-width:760px}
+.result .subtitle{color:var(--pink);font-weight:750;font-size:1.05rem;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin:28px 0}
+.stat{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:15px}
+.stat b{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.stat span{font-weight:750;line-height:1.35}
+.verdict{background:rgba(255,130,178,.08);border:1px solid rgba(255,130,178,.22);border-radius:18px;padding:22px;text-align:left;line-height:1.65}
+.verdict b{display:block;color:var(--pink);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:9px}
+.final-line{color:var(--lime);font-weight:850;margin:22px 0 28px}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+.footer{text-align:center;color:#8f879e;font-size:.75rem;margin-top:26px;line-height:1.6}
+@media(max-width:620px){.shell{padding-top:22px}.hero{padding:54px 0 30px}.answers{grid-template-columns:1fr}.answer{min-height:70px}.stats{grid-template-columns:1fr 1fr}.topline{font-size:.65rem}}
+@media(max-width:390px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="topline">
+    <div>INTERNAL PERSONALITY DEPARTMENT</div>
+    <div class="status"><span class="dot"></span> SYSTEM ONLINE*</div>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">A very unofficial personality test</div>
+    <h1>PERSONALITY<br><span>ERROR 404</span></h1>
+    <p class="sub">Personality not found. Common sense not responding.</p>
+    <div class="hero-note">15 soru · 4 seçenek · Sıfır bilimsel dayanak</div>
+  </header>
+
+  <section id="welcome" class="panel start-wrap">
+    <h2>Kişiliğin incelenmeye hazır mı?</h2>
+    <p>15 soruyu cevapla. Cevapların analiz edilecek, kişiliğin hakkında son derece gereksiz ama fazlasıyla iddialı bir rapor hazırlanacak.</p>
+    <button class="primary" id="startBtn">Soruşturmayı başlat →</button>
+  </section>
+
+  <section id="quiz" class="panel hidden" aria-live="polite">
+    <div class="quiz-head"><span id="counter">SORU 1 / 15</span><span>DENEK: SEN</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="question-number" id="questionNumber">DOSYA 001</div>
+    <h2 class="question" id="questionText"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="quiz-foot">
+      <span class="small">Cevabını seç. Geri dönüş yokmuş gibi davran.</span>
+      <button class="secondary hidden" id="backBtn">← Geri</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel result hidden" aria-live="polite">
+    <div class="stamp">ANALİZ TAMAMLANDI · DOSYA KAPATILAMADI</div>
+    <h2 id="resultTitle"></h2>
+    <div class="subtitle" id="resultSubtitle"></div>
+    <div class="stats" id="stats"></div>
+    <div class="verdict"><b>Nihai değerlendirme</b><span id="verdict"></span></div>
+    <div class="final-line" id="finalLine"></div>
+    <div class="result-actions">
+      <button class="primary" id="restartBtn">Tekrar teste gir</button>
+      <button class="secondary" id="shareBtn">Sonucumu paylaş ↗</button>
+    </div>
+  </section>
+
+  <div class="footer">* Sistem çevrimiçi. Sağduyuya ulaşılamıyor.<br>Bu test tamamen eğlence amaçlıdır; bilimsel kişilik değerlendirmesi değildir.</div>
+</main>
+
+<script>
+const questions = [
+["Sabah uyandığında ilk yaptığın şey nedir?",[
+"Telefonuma bakarım. Dünya bensiz dönmüş mü kontrol ediyorum.",
+"Beş dakika daha uyurum. (Üç saat sonra görüşürüz.)",
+"Hayatımı sorgularım. Daha gözümü açamadım ama olsun.",
+"Alarmı kapatıp hayatla arama mesafe koyarım."]],
+["Birisi sana “Çok değişmişsin.” dedi.",[
+"Sen de hâlâ aynı hataları yapıyorsun maşallah.",
+"Gelişimimi fark etmen güzel, teşekkürler.",
+"Eskiden de böyleydim, senin algın yeni açılmış.",
+"İçimden 48 şey söyledim, dışımdan gülümsedim."]],
+["Bir tartışmada haksız olduğunu fark ettin.",[
+"Konuyu değiştiririm. Coğrafyadan konuşalım mı?",
+"Haksızım ama bu kadar da haklı olma.",
+"Özür dilerim. (İçimde küçük bir cenaze töreni.)",
+"Yeni bir argüman bulana kadar internetim çekmiyor."]],
+["Telefonunda 37 okunmamış mesaj var.",[
+"Hepsini görüp cevaplamamaya devam ederim.",
+"Önce en kolayına cevap veririm, diğerleri miras kalsın.",
+"Bildirimleri kapatırım, artık devlet meselesi.",
+"Hepsine tek tek cevap veririm. Ben de kimim?"]],
+["Hayatında bir problem çıktı.",[
+"Çözmeye çalışırım. Şaşırtıcı ama mümkün.",
+"Önce ağlarım, sonra bakarız.",
+"Bir arkadaşımı arayıp problemi onun problemi yaparım.",
+"Yokmuş gibi davranırım. Belki utanıp gider."]],
+["Kendini bir kelimeyle tanımlaman gerekiyor.",[
+"Mütevazı. (Bunu seçerken bile kendimi övdüm.)",
+"Kararsız. Ama bundan da emin değilim.",
+"Mükemmel. Soruyu hazırlayan kim?",
+"Yorgun. Daha fazla soru sormayın."]],
+["Arkadaşın sana “Sana bir şey anlatacağım ama kızma.” dedi.",[
+"Şimdiden sinirlendim, anlat.",
+"Önce bir oturayım, tansiyonum düşsün.",
+"Anlat, zaten hayatımda eksik olan tek şey yeni bir krizdi.",
+"Kızmam. Sadece bütün geçmişini yeniden değerlendirebilirim."]],
+["Bir günlüğüne görünmez olsan ne yapardın?",[
+"İnsanların arkamdan ne konuştuğunu dinlerdim.",
+"Önce aynaya bakardım. Görünmez miyim diye.",
+"Borçlarımı ödemeden ortadan kaybolurdum.",
+"Yine evde otururdum. Görünmez olsam da sosyal hayatım yok."]],
+["Birisi sana haksızlık yaptı.",[
+"Direkt söylerim. İçimde tutacak depo yok.",
+"Hiçbir şey demem ama unutacağımı da sanma.",
+"Arkadaş grubuna tüm belgeleriyle sunarım.",
+"Sorun yok derim. Sorun var. Hem de büyük."]],
+["Önemli bir karar vermen gerekiyor.",[
+"Mantıklı olanı seçerim. Arada sırada oluyor.",
+"Üç kişiye sorarım, sonra yine bildiğimi yaparım.",
+"Yazı tura atarım. Kaderin de mesaisi var.",
+"Karar vermeyi ertelerim. Belki seçenekler kendiliğinden elenir."]],
+["Sence hayat sana ne borçlu?",[
+"Bir açıklama. Mümkünse yazılı ve imzalı.",
+"Biraz huzur. Faiziyle birlikte.",
+"Çocukluğumdan beri biriken tazminat.",
+"Önceki hayatlarımda ne yaptıysam özür dilemesini."]],
+["Hayatın şu an bir film olsaydı türü ne olurdu?",[
+"Komedi. Başka türlü açıklayamıyorum.",
+"Psikolojik gerilim. Özellikle iç sesim yüzünden.",
+"Dram. Yönetmen bile artık yoruldu.",
+"Belgesel. Bir insan nasıl bu hâle gelir, izleyelim."]],
+["Bir arkadaşın senden tavsiye istedi.",[
+"Mantıklı tavsiye veririm. Kendim uygulamam, o ayrı.",
+"Önce kendi yaşadığım üç felaketi anlatırım.",
+"“Sen bilirsin” derim. Sorumluluk almıyorum.",
+"Olayı benden iyi kimse analiz edemez. Mahkeme kuruldu."]],
+["Değiştirmek istediğin bir özelliğin var.",[
+"Fazla düşünmek. Kafamda 86 sekme açık.",
+"Ertelemek. Yarın başlayacağım.",
+"Her şeyi kişisel algılamak. Bana mı dedin?",
+"İnsanlara fazla değer vermek. Müşteri hizmetleri kapalı artık."]],
+["Şu an hayatını en iyi anlatan cümle hangisi?",[
+"Her şey kontrolüm altında. Kontrol panelini bulamadım sadece.",
+"Yeni bir başlangıç yapıyorum. Bu sefer gerçekten.",
+"Bir şeyler oluyor ama ben de tam olarak ne olduğunu bilmiyorum.",
+"Ana karakter benim ama senaryo yazarı kesinlikle düşmanım."]]
+];
+
+const outcomes = [
+{title:"SEN TAM BİR FELAKET PROJESİSİN.",subtitle:"Yine de özgüvenin yerinde.",
+stats:[["Mantık","Bazen uğruyor."],["Karar verme","Mahkemeye taşınmış."],["İletişim","Cevap yazıyor... 2029'da gönderilecek."],["Özgüven","Kaynak araştırması devam ediyor."]],
+verdict:"Seni çözmeye çalıştık ama sistem kendini kapattı. Teknik ekibimiz de artık seninle ilgilenmek istemiyor.",
+end:"Tebrikler. Kendi hayatının yan karakteri olmayı başardın."},
+{title:"SENİNLE AYNI BEYİNDE YAŞAMAK ZOR OLMALI.",subtitle:"İç sesin için ayrı bir kira sözleşmesi gerekiyor.",
+stats:[["Düşünme","Gereğinden fazla mesai yapıyor."],["Huzur","Uzun süredir kayıp."],["Karar verme","Her seçenekle ayrı ayrı kavgalı."],["Sosyal hayat","Açık ama sürekli hata veriyor."]],
+verdict:"Kafanın içini ziyaret etmek istedik. Güvenlik görevlisi bizi içeri almadı. Kendisi de ne olup bittiğini bilmiyormuş.",
+end:"Lütfen düşüncelerini sıraya koy. Hepsi aynı anda konuşuyor."},
+{title:"SEN BİR İHTİMALLER FELAKETİSİN.",subtitle:"Ama en azından tutarsızlığında tutarlısın.",
+stats:[["Mantık","İzinli."],["Duygular","Yönetim kurulu başkanı."],["Planlar","Sürekli erteleniyor."],["Gerçekçilik","Kendisiyle görüşülemiyor."]],
+verdict:"Sana bir yol haritası hazırladık. Sen haritayı kaybettin, yolu sorguladın ve sonunda eve döndün.",
+end:"Bu noktadan sonra navigasyon bile sana güvenmiyor."},
+{title:"SİSTEM SENİ TANIMAYI REDDEDİYOR.",subtitle:"Kullanım kılavuzun kayıp, üreticiye ulaşılamıyor.",
+stats:[["Tutarlılık","Günlük olarak değişiyor."],["Öz farkındalık","Yükleniyor..."],["Planlama","Teorik olarak mevcut."],["Genel durum","Yetkili servise danışınız."]],
+verdict:"Verilerini inceledik. Bazı cevapların birbiriyle konuşmuyor. Birbirlerini engellemiş olabilirler. Teknik ekip konuyu araştırmayı bıraktı.",
+end:"Lütfen kendini yeniden başlat. Olmazsa bir çay iç."}
+];
+
+let current=0, answers=[];
+const $=id=>document.getElementById(id);
+function show(id){["welcome","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function renderQuestion(){
+ const [q,opts]=questions[current];
+ $("counter").textContent=`SORU ${current+1} / ${questions.length}`;
+ $("progressBar").style.width=`${(current/questions.length)*100}%`;
+ $("questionNumber").textContent=`DOSYA ${String(current+1).padStart(3,"0")}`;
+ $("questionText").textContent=q;
+ $("answers").innerHTML="";
+ opts.forEach((opt,i)=>{
+  const b=document.createElement("button");b.className="answer";
+  b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span></span>`;
+  b.querySelector("span:last-child").textContent=opt;
+  b.addEventListener("click",()=>choose(i));$("answers").appendChild(b);
+ });
+ $("backBtn").classList.toggle("hidden",current===0);
+ $("progressBar").style.width=`${((current+1)/questions.length)*100}%`;
+}
+function choose(i){
+ answers[current]=i;
+ if(current<questions.length-1){current++;renderQuestion();}
+ else finish();
+}
+function finish(){
+ const counts=[0,0,0,0];answers.forEach(a=>counts[a]++);
+ const max=Math.max(...counts), candidates=counts.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
+ // A deterministic tie-breaker keeps the result stable for the same answers.
+ const tieScore=answers.reduce((s,a,i)=>s+(a+1)*(i+3),0);
+ const winner=candidates[tieScore%candidates.length];
+ const r=outcomes[winner];
+ $("resultTitle").textContent=r.title;$("resultSubtitle").textContent=r.subtitle;
+ $("stats").innerHTML="";
+ r.stats.forEach(([k,v])=>{const d=document.createElement("div");d.className="stat";const b=document.createElement("b");b.textContent=k;const s=document.createElement("span");s.textContent=v;d.append(b,s);$("stats").appendChild(d);});
+ $("verdict").textContent=`“${r.verdict}”`;$("finalLine").textContent=r.end;
+ $("progressBar").style.width="100%";show("result");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("startBtn").addEventListener("click",()=>{current=0;answers=[];show("quiz");renderQuestion();});
+$("backBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("restartBtn").addEventListener("click",()=>{current=0;answers=[];show("welcome");window.scrollTo({top:0,behavior:"smooth"});});
+$("shareBtn").addEventListener("click",async()=>{
+ const text=`PERSONALITY ERROR 404\n${$("resultTitle").textContent}\n${$("resultSubtitle").textContent}\n${$("verdict").textContent}`;
+ try{if(navigator.share)await navigator.share({title:"PERSONALITY ERROR 404",text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);$("shareBtn").textContent="Kopyalandı ✓";}}
+ catch(e){}
+});
+</script>
+</body>
+</html>
